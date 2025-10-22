@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Профиль</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/profile_style.css">
+    <style>
+        /* Унифицированное левое меню для всех HTML */
+        .left-menu{ position:fixed; left:16px; top:20px; width:120px; display:flex; flex-direction:column; gap:18px; align-items:center; z-index:1200 }
+        .left-menu .item img{ width:48px; height:48px; display:block }
+        .left-menu .item{ display:inline-flex; align-items:center; justify-content:center }
+        /* Сдвигаем основной профиль вправо, чтобы меню не перекрывало содержимое */
+        .profile-main{ padding-left:160px }
+        @media(max-width:700px){ .left-menu{display:none} .profile-main{padding-left:12px} }
+    </style>
+</head>
+<body>
+    <div class="left-menu">
+        <a class="item" href="./home.html"> <img src="./menu_items/home.png" alt="home item"></a>
+        <a class="item" href="./profile.html"> <img src="./menu_items/profile.png" alt="profile item"></a>
+        <a class="item" href="#"> <img src="./menu_items/new_post.png" alt="post item"></a>
+    </div>
+
+    <main class="profile-main">
+        <div class="profile-inner">
+            <header class="profile-header">
+                <img src="./profile_items/vanya.png" class="avatar" alt="vanya">
+                <h1 class="name-of-profile">Ваня Денисов</h1>
+                <p class="about-me">Привет! Я системный аналитик в ACME :) Тут моя жизнь только для самых классных!</p>
+                <div class="posts-row">
+                    <img class="count-post-icon" src="./profile_items/img.png" alt="image">
+                    <div class="number-of-posts">43 поста</div>
+                </div>
+            </header>
+
+            <!-- Галерея постов: используем .gallery и .photo-image, чтобы применились стили -->
+            <section class="gallery">
+                <img class="photo-image" src="./profile_items/snow.png" alt="Snowing">
+                <img class="photo-image" src="./profile_items/image_one.png" alt="Building">
+                <img class="photo-image" src="./profile_items/image_two.png" alt="Cupcake">
+                <img class="photo-image" src="./profile_items/image_three.png" alt="Friends">
+                <img class="photo-image" src="./profile_items/image_four.png" alt="Lunch">
+                <img class="photo-image" src="./profile_items/image_five.png" alt="Bible">
+            </section>
+        </div>
+    </main>
+</body>
+</html>

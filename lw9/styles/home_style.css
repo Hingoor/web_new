@@ -1,0 +1,280 @@
+body {
+    font-family: 'Golos Text', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f9f9f9;
+    display: block;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.name-of-profile {
+    vertical-align: middle;
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+}
+
+/* Стабильные стили для боковой панели */
+.layout__sidebar {
+    left: 4px; /* сдвигаем максимально влево */
+    width: 96px;
+    position: fixed;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    z-index: 10; /* выше содержимого, ниже декоративных overlay */
+    background: transparent; /* важно: без фона */
+}
+
+.sidebar__nav { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+
+.sidebar__item {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+.sidebar__icon { width: 42px; height: 42px; }
+
+/* Тонкая вертикальная линия — только 3px для лучшей видимости и совпадения с профилем */
+.layout__divider {
+    position: fixed;
+    left: 88px; /* линия правее панели, унифицирована с profile */
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #e9e9e9; /* тонкая светлая линия */
+    z-index: 5; /* ниже панели, выше фона */
+    box-shadow: none;
+}
+
+/* Центрируем контент ленты: убираем жесткий отступ слева и выравниваем по центру */
+.layout__content {
+    margin-left: 0; /* убираем смещение из-за панели */
+    display: flex;
+    justify-content: center; /* выравнивание по центру страницы */
+}
+
+.posts-wrapper {
+    max-width: 640px; /* оставляем ширину ленты */
+    margin: 12px 0 40px 0; /* теперь центрируется контейнер через родитель */
+    padding-left: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px; /* чуть больше отступы между постами */
+}
+
+.post-container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(18, 18, 18, 0.04);
+    padding: 12px 14px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.post__avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+
+.post__author { font-size: 16px; color: #222; text-decoration: none; font-weight: 600; }
+
+.post__edit { margin-left: auto; }
+.post__edit img { width: 18px; height: 18px; opacity: 0.8; }
+
+.post__body { display: flex; flex-direction: column; gap: 10px; }
+
+.post__image {
+    width: 100%;
+    max-width: 540px; /* картинка как в макете */
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    margin: 0 auto;
+}
+
+.post__meta { display: flex; align-items: center; gap: 8px; }
+
+.post__like {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.post__like img { width: 16px; height: 16px; display: block; }
+.post__likes-count { font-size: 13px; color: #333; }
+
+.post__text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+}
+.post__text.collapsed{
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.post__text.expanded{
+    display: block;
+}
+.post__more-btn{
+    display: inline-block;
+    margin-top: 6px;
+    background: transparent;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 4px;
+}
+.post__more-btn:focus{ outline: none; text-decoration: underline; }
+
+/* Обрезка текста поста до двух строк с троеточием */
+.post__text.clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.post__readmore{
+    display:block;
+    margin:0;
+    background:transparent;
+    border:0;
+    color:#111;
+    cursor:pointer;
+    font-weight:500;
+    padding:0;
+    text-align:left;
+    font-size:14px;
+    text-decoration: underline; /* подчеркнутая кнопка "ещё" */
+}
+
+/* Уменьшаем шрифт времени поста */
+.post__time{
+    font-size:12px;
+    color:#777;
+}
+
+/* Слайдер для изображений поста */
+.post__image-slider{position:relative;max-width:540px;margin:0 auto}
+.post__image-slider .post__slide{display:none;width:100%;height:auto;border-radius:6px}
+.post__image-slider .post__slide.active{display:block}
+
+.slider__btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#fff;border:0;width:36px;height:36px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.slider__btn--prev{left:8px}
+.slider__btn--next{right:8px}
+
+.slider__indicator{position:absolute;right:12px;top:8px;background:rgba(0,0,0,0.6);color:#fff;padding:6px 8px;border-radius:12px;font-size:13px}
+
+/* Стили для клиентского слайдера */
+.client-slider{position:relative;max-width:540px;margin:0 auto}
+.client-slider .post__slide{display:none;width:100%;height:auto;border-radius:6px}
+.client-slider .post__slide.active{display:block}
+.client-slider .slider__btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#fff;border:0;width:36px;height:36px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.client-slider .slider__btn--prev{left:8px}
+.client-slider .slider__btn--next{right:8px}
+.client-slider .slider__indicator{position:absolute;right:12px;top:8px;background:rgba(0,0,0,0.6);color:#fff;padding:6px 8px;border-radius:12px;font-size:13px}
+
+/* Модальное окно для просмотра изображений */
+.image-modal-overlay{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:9999}
+.image-modal-dialog{position:relative;max-width:90%;max-height:90%;background:transparent;padding:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:visible}
+/* Изменено: крестик вынесен левее и выше, увеличен z-index и добавлена тень */
+.image-modal-close{
+    position:absolute;
+    right:-30px; /* смещено ещё на 15px вправо */
+    top:-28px; /* ещё выше */
+    width:40px;
+    height:40px;
+    background:#fff;
+    border:0;
+    border-radius:50%;
+    padding:0;
+    cursor:pointer;
+    font-size:20px;
+    line-height:40px;
+    text-align:center;
+    z-index:10001;
+    box-shadow:0 6px 18px rgba(0,0,0,0.22);
+}
+
+.modal-slider{outline:none;max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.modal-slide{display:none;max-width:90vw;max-height:80vh;border-radius:8px}
+.modal-slide.active{display:block}
+.modal-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#fff;border:0;width:44px;height:44px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.modal-btn--prev{left:12px}
+.modal-btn--next{right:12px}
+.modal-indicator{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,0.6);color:#fff;padding:6px 8px;border-radius:12px;font-size:14px}
+
+/* По умолчанию скрываем кнопки навигации и индикатор, показываем только внутри реальных слайдеров */
+.slider__btn,
+.slider__indicator {
+    display: none !important;
+}
+.client-slider .slider__btn,
+.client-slider .slider__indicator,
+.post__image-slider .slider__btn,
+.post__image-slider .slider__indicator {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Скрывать навигацию/стрелки/индикатор для контейнеров с одной картинкой */
+.post__image-wrapper.single-image .slider__btn,
+.post__image-wrapper.single-image .slider__indicator,
+.post__image-wrapper.single-image .client-slider .slider__btn {
+    display: none !important;
+}
+
+/* Принудительно скрываем любые кнопки внутри контейнера изображения — чтобы не было стрелок-заглушек */
+.post__image-wrapper > button,
+.post__image-wrapper button {
+    display: none !important;
+}
+/* Но показываем кнопки внутри реального клиентского слайдера */
+.post__image-wrapper .client-slider button,
+.post__image-wrapper .client-slider .slider__indicator {
+    display: inline-flex !important;
+}
+/* И показываем навигацию в модалке */
+.image-modal-overlay .modal-btn,
+.image-modal-overlay .modal-indicator {
+    display: inline-flex !important;
+}
+
+/* Мобильная адаптация — скрыть левую панель при узком экране */
+@media (max-width: 720px) {
+    .layout__sidebar, .layout__divider { display: none; }
+    .layout__content { margin-left: 16px; }
+    .posts-wrapper { max-width: 100%; margin: 8px 12px; }
+    .post__image { max-width: 100%; }
+}

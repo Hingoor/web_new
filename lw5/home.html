@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лента</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/home_style.css">
+    <style>
+        /* Центрированная лента */
+        body { background:#f5f5f5; margin:0; font-family: 'Golos Text', Arial, sans-serif; }
+        /* Увеличенное фиксированное левое меню */
+        .left-menu{ position:fixed; left:16px; top:20px; width:120px; display:flex; flex-direction:column; gap:18px; align-items:center; z-index:1200 }
+        .left-menu .item img{ width:48px; height:48px; display:block }
+        .left-menu .item{ display:inline-flex; align-items:center; justify-content:center }
+
+        /* Сдвигаем контент вправо, чтобы меню не перекрывало ленту */
+        .posts-center{ display:flex; justify-content:center; padding:36px 16px 36px 160px; }
+        .posts-column{ width:100%; max-width:880px; display:flex; flex-direction:column; gap:20px; }
+        article.post { background:#fff; border-radius:12px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,0.06); }
+        .post .avatar{ width:48px; height:48px; border-radius:50%; object-fit:cover; vertical-align:middle }
+        .post .name-of-profile{ font-size:18px; margin-left:8px; vertical-align:middle }
+        .post img.post-image{ display:block; width:100%; height:auto; max-height:600px; object-fit:cover; margin:12px 0; border-radius:10px }
+        .post .meta{ color:#666; font-size:13px }
+        @media(max-width:700px){ .posts-center{padding:18px 10px} .posts-column{max-width:100%} }
+    </style>
+</head>
+<body>
+    <div class="left-menu">
+        <a class="item" href="./home.html"> <img src="./menu_items/home.png" alt="home item"></a>
+        <a class="item" href="./profile.html"> <img src="./menu_items/profile.png" alt="profile item"></a>
+        <a class="item" href="#"> <img src="./menu_items/new_post.png" alt="post item"></a>
+    </div>
+    <main class="posts-center">
+        <div class="posts-column">
+            <div>
+                <div>
+                    <article class="post">
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <img src="./profile_items/vanya.png" class="avatar" alt="vanya">
+                            <a class="name-of-profile" href="./profile.html">Ваня Денисов</a>
+                        </div>
+                        <div style="margin-top:10px">
+                            <p class="number-of-photos">1/3</p>
+                            <img class="post-image" src="./profile_items/snow.png" alt="Picture">
+                            <div style="display:flex;gap:8px;align-items:center">
+                                <img class="button_left" src="./home_items/button_left.png" alt="left" width="20" height="20">
+                                <img class="button_right" src="./home_items/button_right.png" alt="right" width="20" height="20">
+                                <div style="margin-left:auto" class="meta"><img src="./menu_items/likes.jpg" alt="" width="16" height="18"> 203</div>
+                            </div>
+                            <p class="text post-text">Так красиво сегодня на улице! Настоящая зима)) Вспоминается Бродский: «Поздно ночью, в уснувшей долине, на самом дне, в гор...'
+                                <br><a class="post-more" href="#">ещё</a>
+                            </p>
+                            <p class="post-time meta">2 часа назад</p>
+                        </div>
+                    </article>
+                </div>
+                <div>
+                    <article class="post">
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <img src="./home_items/liza.png" class="avatar" alt="liza">
+                            <a class="name-of-profile" href="./profile.html">Лиза Дёмина</a>
+                        </div>
+                        <div style="margin-top:10px">
+                            <img class="post-image" src="./home_items/spring.png" alt="Picture">
+                            <div style="display:flex;gap:8px;align-items:center">
+                                <img class="button_left" src="./home_items/button_left.png" alt="left" width="20" height="20">
+                                <img class="button_right" src="./home_items/button_right.png" alt="right" width="20" height="20">
+                                <div style="margin-left:auto" class="meta"><img src="./menu_items/likes.jpg" alt="" width="16" height="18"> 3</div>
+                            </div>
+                            <p class="post-time meta">1 час назад</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

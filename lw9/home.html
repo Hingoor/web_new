@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лента</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/home_style.css">
+    <style>
+        body { background:#f5f5f5; margin:0; font-family:'Golos Text', Arial, sans-serif; }
+        img { display:block; max-width:100%; height:auto; }
+        a { text-decoration:none; color:#111; }
+        button { cursor:pointer; font:inherit; background:none; border:none; padding:0; }
+        /* Унифицированный узкий sidebar */
+        .sidebar { position:fixed; top:0; left:0; width:56px; height:100dvh; display:flex; flex-direction:column; align-items:center; padding:16px 0 12px; box-sizing:border-box; gap:28px; background:transparent; }
+        .menu { display:flex; flex-direction:column; gap:24px; }
+        .menu__item { width:28px; height:28px; display:flex; align-items:center; justify-content:center; opacity:.9; }
+        .menu__item:hover, .menu__item:focus { opacity:1; }
+        .menu__icon { width:24px; height:24px; }
+        .menu__item--active { outline:0; }
+        /* Feed */
+        .feed { display:flex; justify-content:center; padding:36px 32px 48px 96px; box-sizing:border-box; }
+        .feed__list { width:100%; max-width:880px; display:flex; flex-direction:column; gap:20px; }
+        /* Post */
+        .post { background:#fff; border-radius:12px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,0.06); }
+        .post__header { display:flex; align-items:center; gap:10px; }
+        .user__avatar { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+        .user__name { font-size:18px; }
+        .post__body { margin-top:10px; }
+        .gallery__counter { font-size:14px; color:#444; margin:0 0 8px; }
+        .post__image { border-radius:10px; max-height:600px; object-fit:cover; }
+        .gallery__controls { display:flex; gap:8px; align-items:center; margin-top:8px; }
+        .gallery__prev, .gallery__next { width:32px; height:32px; background:#fff; border-radius:50%; box-shadow:0 2px 6px rgba(0,0,0,.15); display:flex; align-items:center; justify-content:center; }
+        .gallery__prev img, .gallery__next img { width:20px; height:20px; }
+        .like-button { margin-left:auto; display:flex; align-items:center; gap:4px; font-size:13px; color:#555; }
+        .like-button__trigger img { width:18px; height:18px; }
+        .post__text { font-size:15px; line-height:1.4; color:#222; }
+        .post__footer { margin-top:8px; }
+        .post__time { color:#666; font-size:13px; }
+        .post__more { font-size:14px; color:#0077cc; }
+        @media (max-width:900px){ .feed { padding:28px 20px 40px 88px; } }
+        @media (max-width:700px){
+            .sidebar { position:static; width:100%; height:auto; flex-direction:row; justify-content:center; padding:12px 0; gap:42px; }
+            .menu { flex-direction:row; gap:42px; }
+            .feed { padding:12px 12px 40px; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" aria-label="Навигация">
+        <nav class="menu">
+            <a class="menu__item menu__item--active" href="./home.html" aria-current="page" aria-label="Лента">
+                <img class="menu__icon" src="./menu_items/home.png" alt="">
+            </a>
+            <a class="menu__item" href="./profile.html" aria-label="Профиль">
+                <img class="menu__icon" src="./menu_items/profile.png" alt="">
+            </a>
+            <button class="menu__item" type="button" aria-label="Создать пост">
+                <img class="menu__icon" src="./menu_items/new_post.png" alt="">
+            </button>
+        </nav>
+    </aside>
+    <main class="feed" id="main" tabindex="-1">
+        <div class="feed__list">
+            <!-- Пост 1 -->
+            <article class="post" data-post-id="1">
+                <header class="post__header user">
+                    <img class="user__avatar" src="./profile_items/vanya.png" alt="Аватар: Ваня Денисов" width="48" height="48">
+                    <a class="user__name" href="./profile.html">Ваня Денисов</a>
+                </header>
+                <div class="post__body gallery" data-total="3" data-index="1">
+                    <p class="gallery__counter" aria-live="polite">1/3</p>
+                    <img class="post__image" src="./profile_items/snow.png" alt="Зимний пейзаж со снегом" width="840" height="480">
+                    <div class="gallery__controls">
+                        <button class="gallery__prev" type="button" aria-label="Предыдущее фото">
+                            <img src="./home_items/button_left.png" alt="Назад">
+                        </button>
+                        <button class="gallery__next" type="button" aria-label="Следующее фото">
+                            <img src="./home_items/button_right.png" alt="Вперёд">
+                        </button>
+                        <div class="like-button">
+                            <button class="like-button__trigger" type="button" aria-label="Поставить лайк" aria-pressed="false">
+                                <img src="./menu_items/likes.png" alt="Лайк">
+                            </button>
+                            <span class="like-button__count" aria-label="Количество лайков">203</span>
+                        </div>
+                    </div>
+                    <p class="post__text">
+                        Так красиво сегодня на улице! Настоящая зима)) Вспоминается Бродский: «Поздно ночью, в уснувшей долине, на самом дне, в гор...' <a class="post__more" href="#" aria-label="Читать полностью пост">ещё</a>
+                    </p>
+                </div>
+                <footer class="post__footer">
+                    <time class="post__time" datetime="2025-10-22T12:00:00+03:00">2 часа назад</time>
+                </footer>
+            </article>
+            <!-- Пост 2 -->
+            <article class="post" data-post-id="2">
+                <header class="post__header user">
+                    <img class="user__avatar" src="./home_items/liza.png" alt="Аватар: Лиза Дёмина" width="48" height="48">
+                    <a class="user__name" href="./profile.html">Лиза Дёмина</a>
+                </header>
+                <div class="post__body gallery" data-total="1" data-index="1">
+                    <img class="post__image" src="./home_items/spring.png" alt="Весенний пейзаж" width="840" height="480">
+                    <div class="gallery__controls">
+                        <button class="gallery__prev" type="button" aria-label="Предыдущее фото" disabled>
+                            <img src="./home_items/button_left.png" alt="Назад">
+                        </button>
+                        <button class="gallery__next" type="button" aria-label="Следующее фото" disabled>
+                            <img src="./home_items/button_right.png" alt="Вперёд">
+                        </button>
+                        <div class="like-button">
+                            <button class="like-button__trigger" type="button" aria-label="Поставить лайк" aria-pressed="false">
+                                <img src="./menu_items/likes.png" alt="Лайк">
+                            </button>
+                            <span class="like-button__count" aria-label="Количество лайков">3</span>
+                        </div>
+                    </div>
+                </div>
+                <footer class="post__footer">
+                    <time class="post__time" datetime="2025-10-22T13:00:00+03:00">1 час назад</time>
+                </footer>
+            </article>
+        </div>
+    </main>
+</body>
+</html>

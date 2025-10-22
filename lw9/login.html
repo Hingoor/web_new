@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ру">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход в соцсеть</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/login_style.css">
+    <style>
+        body { margin:0; font-family:'Golos Text', Arial, sans-serif; background:#f5f5f5; }
+        img { display:block; max-width:100%; height:auto; }
+        a { text-decoration:none; color:#0d0d0d; }
+        button { cursor:pointer; font:inherit; }
+        .sidebar { position:fixed; top:0; left:0; width:56px; height:100dvh; display:flex; flex-direction:column; align-items:center; padding:16px 0 12px; box-sizing:border-box; gap:28px; }
+        .menu { display:flex; flex-direction:column; gap:24px; }
+        .menu__item { width:28px; height:28px; display:flex; align-items:center; justify-content:center; opacity:.9; }
+        .menu__item:hover, .menu__item:focus { opacity:1; }
+        .menu__icon { width:24px; height:24px; }
+        .login { padding:60px 32px 40px 96px; min-height:100vh; box-sizing:border-box; display:flex; gap:60px; align-items:center; justify-content:center; }
+        .login__illustration { max-width:400px; position:relative; }
+        .login__illustration-img { width:100%; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,.08); }
+        .login__panel { max-width:400px; width:100%; background:#fff; padding:32px 28px 36px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.06); }
+        .login__title { margin:0 0 24px; font-size:40px; line-height:1; font-weight:700; }
+        .form { display:flex; flex-direction:column; gap:22px; }
+        .form__field { display:flex; flex-direction:column; gap:6px; }
+        .form__label { font-size:14px; font-weight:600; }
+        .form__input-group { position:relative; }
+        .form__input { width:100%; box-sizing:border-box; padding:12px 14px; border:1.5px solid #c9c9cf; border-radius:10px; font-size:15px; font-family:inherit; background:#f7f7fa; transition:border .2s, background .2s; }
+        .form__input:focus { outline:2px solid #4285f4; border-color:#4285f4; background:#fff; }
+        .password-toggle { position:absolute; top:50%; right:12px; transform:translateY(-50%); width:28px; height:28px; display:flex; align-items:center; justify-content:center; opacity:.7; }
+        .password-toggle img { width:22px; height:22px; }
+        .form__instructions { font-size:12px; color:#666; }
+        .form__button { margin-top:4px; background:#111; color:#fff; border:none; border-radius:10px; padding:14px 18px; font-size:16px; font-weight:600; letter-spacing:.3px; }
+        .form__button:focus { outline:2px solid #4285f4; }
+        .form__button:hover { background:#222; }
+        @media (max-width:960px) { .login { flex-direction:column; padding:32px 16px 24px 160px; gap:40px; } .login__illustration { max-width:300px; } }
+        @media (max-width:720px){ .sidebar { position:static; width:100%; height:auto; flex-direction:row; justify-content:center; padding:12px 0; gap:42px; } .menu { flex-direction:row; gap:42px; } .login { padding:32px 16px; } }
+        @media (max-width:420px) { .login__title { font-size:32px; } .login__panel { padding:26px 22px 30px; } }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" aria-label="Навигация">
+        <nav class="menu">
+            <a class="menu__item" href="./home.html" aria-label="Лента">
+                <img class="menu__icon" src="./menu_items/home.png" alt="">
+            </a>
+            <a class="menu__item" href="./profile.html" aria-label="Профиль">
+                <img class="menu__icon" src="./menu_items/profile.png" alt="">
+            </a>
+            <button class="menu__item" type="button" aria-label="Создать пост">
+                <img class="menu__icon" src="./menu_items/new_post.png" alt="">
+            </button>
+        </nav>
+    </aside>
+    <main class="login" id="main" tabindex="-1">
+        <figure class="login__illustration">
+            <img class="login__illustration-img" src="./login_items/man.png" alt="Иллюстрация пользователя" width="400" height="380">
+        </figure>
+        <section class="login__panel" aria-labelledby="login-title">
+            <h1 id="login-title" class="login__title">Войти</h1>
+            <form class="form" action="/auth" method="post" novalidate>
+                <div class="form__field">
+                    <label class="form__label" for="email">Электронная почта</label>
+                    <input class="form__input" type="email" id="email" name="email" required autocomplete="email" placeholder="name@example.com" aria-describedby="email-hint">
+                    <span id="email-hint" class="form__instructions">Формат: имя@домен</span>
+                </div>
+                <div class="form__field">
+                    <label class="form__label" for="password">Пароль</label>
+                    <div class="form__input-group">
+                        <input class="form__input" type="password" id="password" name="password" required minlength="6" autocomplete="current-password" aria-describedby="password-hint">
+                        <button class="password-toggle" type="button" aria-label="Показать или скрыть пароль">
+                            <img src="./login_items/Eye-off.png" alt="Переключатель видимости пароля">
+                        </button>
+                    </div>
+                    <span id="password-hint" class="form__instructions">Минимум 6 символов</span>
+                </div>
+                <button class="form__button" type="submit">Продолжить</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
